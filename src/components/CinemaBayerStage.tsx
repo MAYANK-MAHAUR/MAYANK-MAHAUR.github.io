@@ -258,7 +258,7 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     reducedMotionRef.current = prefersReducedMotion;
-    const skipInitialIntro = prefersReducedMotion;
+    const skipInitialIntro = false;
 
     const revealNow = () => {
       if (!stateRef.current.revealed) {
@@ -305,7 +305,7 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
     };
 
     // Hard failsafe so slow/stalled intro.mp4 never traps visitors behind pitch black
-    const failsafeTimer = skipInitialIntro ? null : window.setTimeout(revealNow, 9500);
+    const failsafeTimer = skipInitialIntro ? null : window.setTimeout(revealNow, 18000);
 
     if (skipInitialIntro) {
       stateRef.current.skipped = true;

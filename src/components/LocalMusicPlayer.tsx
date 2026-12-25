@@ -14,6 +14,7 @@ export interface LocalTrack {
 
 const DEFAULT_MAX_SECONDS = 120;
 const FADE_OUT_SECONDS = 3;
+const BASE_VOLUME = 0.5;
 
 function fmtTime(sec: number): string {
   if (!Number.isFinite(sec) || sec <= 0) return '0:00';
@@ -130,7 +131,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
         if (el) {
           needsSeekRef.current = true;
           seekToCue(el);
-          el.volume = 1;
+          el.volume = BASE_VOLUME;
           setElapsed(0);
           if (autoPlay && !userPausedRef.current) tryPlay(el);
         }
@@ -147,7 +148,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
     const el = audioRef.current;
     if (!el || !track) return;
     needsSeekRef.current = true;
-    el.volume = 1;
+    el.volume = BASE_VOLUME;
     el.muted = mutedRef.current;
     setElapsed(0);
     setRawDuration(0);
@@ -212,9 +213,9 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
     // Smooth fade-out during the last few seconds of the clip
     const remaining = dur - rel;
     if (remaining <= FADE_OUT_SECONDS && remaining > 0) {
-      el.volume = Math.max(0.05, remaining / FADE_OUT_SECONDS);
-    } else if (el.volume !== 1) {
-      el.volume = 1;
+      el.volume = Math.max(0.025, (remaining / FADE_OUT_SECONDS) * BASE_VOLUME);
+    } else if (el.volume !== BASE_VOLUME) {
+      el.volume = BASE_VOLUME;
     }
 
     if (rel >= dur || el.currentTime >= endSeconds) {
@@ -237,7 +238,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
         needsSeekRef.current = true;
         setElapsed(0);
       }
-      el.volume = 1;
+      el.volume = BASE_VOLUME;
       tryPlay(el);
     }
   };
@@ -254,7 +255,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
     needsSeekRef.current = false;
     if (audioRef.current) {
       audioRef.current.currentTime = startSeconds + rel;
-      audioRef.current.volume = 1;
+      audioRef.current.volume = BASE_VOLUME;
     }
   };
 
