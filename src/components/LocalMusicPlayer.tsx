@@ -14,7 +14,7 @@ export interface LocalTrack {
 
 const DEFAULT_MAX_SECONDS = 120;
 const FADE_OUT_SECONDS = 3;
-const BASE_VOLUME = 0.5;
+const BASE_VOLUME = 0.15;
 
 function fmtTime(sec: number): string {
   if (!Number.isFinite(sec) || sec <= 0) return '0:00';
@@ -92,6 +92,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
   const tryPlay = useCallback(
     (el: HTMLAudioElement) => {
       seekToCue(el);
+      el.volume = BASE_VOLUME;
       el.muted = mutedRef.current;
       const p = el.play();
       if (p && typeof p.then === 'function') {
@@ -202,7 +203,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
     // Smooth fade-out during the last few seconds of the clip
     const remaining = dur - rel;
     if (remaining <= FADE_OUT_SECONDS && remaining > 0) {
-      el.volume = Math.max(0.025, (remaining / FADE_OUT_SECONDS) * BASE_VOLUME);
+      el.volume = Math.max(0.01, (remaining / FADE_OUT_SECONDS) * BASE_VOLUME);
     } else if (el.volume !== BASE_VOLUME) {
       el.volume = BASE_VOLUME;
     }
