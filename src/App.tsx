@@ -283,7 +283,7 @@ export function App() {
         <button
           type="button"
           onClick={handleSkipIntro}
-          className="fixed right-5 bottom-5 z-40 flex min-h-[44px] cursor-pointer items-center gap-2 border border-[var(--border-sharp)] bg-[var(--bg-void)]/90 px-4 py-2.5 font-pixel text-[11px] tracking-widest text-[var(--ink-primary)] opacity-95 transition-opacity hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          className="safe-skip-pos fixed z-40 flex min-h-[44px] cursor-pointer items-center gap-2 border border-[var(--border-sharp)] bg-[var(--bg-void)]/90 px-4 py-2.5 font-pixel text-[11px] tracking-widest text-[var(--ink-primary)] opacity-95 transition-opacity hover:border-[var(--accent)] hover:text-[var(--accent)]"
         >
           SKIP <FastForward className="h-3.5 w-3.5" />
         </button>
@@ -308,11 +308,11 @@ export function App() {
         </div>
 
         {/* Minimal Sticky Header */}
-        <header className="sticky top-0 z-30 border-b border-[var(--ink-dim)] bg-[var(--bg-void)]/95 backdrop-blur-md">
-          <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-3.5">
+        <header className="safe-top sticky top-0 z-30 border-b border-[var(--ink-dim)] bg-[var(--bg-void)]/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-3.5">
             <nav
               aria-label="Primary"
-              className="flex min-w-0 items-center gap-3 overflow-x-auto text-[11px] tracking-[0.14em] text-[var(--ink-muted)] sm:gap-7 sm:text-xs sm:tracking-[0.18em]"
+              className="flex min-w-0 items-center gap-3 overflow-x-auto text-[11px] tracking-[0.12em] text-[var(--ink-muted)] sm:gap-7 sm:text-xs sm:tracking-[0.18em]"
             >
               {[
                 ['ABOUT', '#about'],
@@ -326,7 +326,7 @@ export function App() {
                   href={href}
                   onMouseEnter={() => sfx.playHover()}
                   onClick={() => sfx.playClick()}
-                  className="shrink-0 py-1 transition-colors hover:text-[var(--ink-primary)]"
+                  className="flex min-h-[40px] shrink-0 items-center py-1 transition-colors hover:text-[var(--ink-primary)] sm:min-h-0"
                 >
                   {label}
                 </a>
@@ -360,7 +360,7 @@ export function App() {
                 type="button"
                 onClick={handleToggleMute}
                 onMouseEnter={() => sfx.playHover()}
-                className="retro-btn flex h-8 w-8 items-center justify-center"
+                className="retro-btn flex h-10 w-10 items-center justify-center sm:h-8 sm:w-8"
                 aria-label={muted ? 'Unmute audio and music' : 'Mute audio and music'}
                 aria-pressed={muted}
               >
@@ -381,7 +381,7 @@ export function App() {
                 type="button"
                 onClick={() => handleThemeSwitch(opt.id)}
                 aria-pressed={theme === opt.id}
-                className={`cursor-pointer border-r border-[var(--ink-dim)] py-1.5 font-pixel text-[10px] tracking-wider transition-colors last:border-r-0 ${
+                className={`min-h-[40px] cursor-pointer border-r border-[var(--ink-dim)] py-2 font-pixel text-[10px] tracking-wider transition-colors last:border-r-0 ${
                   theme === opt.id
                     ? 'bg-[var(--ink-primary)] text-[var(--bg-void)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -1166,10 +1166,8 @@ export function App() {
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
                         className={`px-2 py-0.5 font-pixel text-[10px] ${
-                          win.rank.includes('1ST')
+                          win.rank.includes('1ST') || win.rank.includes('WINNER')
                             ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                            : win.rank.includes('WINNER')
-                            ? 'bg-[var(--signal-cyan)] text-[var(--signal-cyan-ink)]'
                             : 'border border-[var(--accent)] text-[var(--accent)]'
                         }`}
                       >

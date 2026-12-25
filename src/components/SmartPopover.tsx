@@ -108,7 +108,9 @@ export const SmartPopover: React.FC<SmartPopoverProps> = ({
                 left: '50%',
                 transform: 'translate(-50%, -50%)',
                 zIndex: 50,
-                maxWidth: 'calc(100vw - 24px)',
+                maxWidth: 'calc(100vw - 32px)',
+                maxHeight: 'calc(100dvh - 32px)',
+                overflowY: 'auto',
                 visibility: pos.ready ? 'visible' : 'hidden',
               }
             : {
@@ -116,7 +118,9 @@ export const SmartPopover: React.FC<SmartPopoverProps> = ({
                 top: pos.top,
                 left: pos.left,
                 zIndex: 50,
-                maxWidth: 'calc(100vw - 24px)',
+                maxWidth: 'calc(100vw - 32px)',
+                maxHeight: 'calc(100dvh - 32px)',
+                overflowY: 'auto',
                 visibility: pos.ready ? 'visible' : 'hidden',
               }
         }
@@ -128,9 +132,13 @@ export const SmartPopover: React.FC<SmartPopoverProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="absolute -top-2.5 -right-2.5 z-10 flex h-6 w-6 cursor-pointer items-center justify-center border border-[var(--border-sharp)] bg-[var(--bg-panel)] text-[var(--ink-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className={`z-10 flex cursor-pointer items-center justify-center border border-[var(--border-sharp)] bg-[var(--bg-panel)] text-[var(--ink-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] ${
+                pos.isMobile
+                  ? 'fixed top-2 right-2 h-10 w-10'
+                  : 'absolute -top-2.5 -right-2.5 h-7 w-7'
+              }`}
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           )}
           {children}

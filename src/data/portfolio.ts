@@ -125,8 +125,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     id: 'sw-1',
     index: '01',
     title: 'BYTER',
-    summary:
-      'CI for bug reports: turns a GitHub issue into executable proof, a sandboxed patch, and a human-approved draft PR.',
+    summary: 'Turns GitHub issues into sandboxed patches and draft PRs.',
     stack: ['Python', 'Next.js', 'Docker'],
     year: '2026',
     link: 'https://github.com/MAYANK-MAHAUR/Byter',
@@ -139,8 +138,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     id: 'sw-2',
     index: '02',
     title: 'SENTIENT_ARENA',
-    summary:
-      '1st place winner of the Sentient OfficeQA Competition. Grounded multi-document financial reasoning agent across 697 documents.',
+    summary: 'Financial reasoning agent across 697 documents.',
     stack: ['Python', 'MCP', 'Agents'],
     year: '2026',
     link: 'https://github.com/MAYANK-MAHAUR/sentient_arena',
@@ -152,8 +150,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     id: 'sw-3',
     index: '03',
     title: 'PAYMEMO',
-    summary:
-      'Adds encrypted notes, categories, and tax-ready CSV exports to Morph wallet transactions via a dApp and browser extension.',
+    summary: 'Encrypted notes and CSV exports for Morph transactions.',
     stack: ['Morph', 'dApp', 'Extension'],
     year: '2026',
     link: 'https://github.com/MAYANK-MAHAUR/Paymemo',
@@ -165,8 +162,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     id: 'sw-4',
     index: '04',
     title: 'TRIPWEAVE',
-    summary:
-      'Combines flights, trains, buses, hotels, and attractions into complete budget-ranked trip plans before you book.',
+    summary: 'Budget-ranked trip plans across flights, stays, and routes.',
     stack: ['Vite', 'JavaScript', 'Maps'],
     year: '2026',
     link: 'https://github.com/MAYANK-MAHAUR/TripWeave',
@@ -178,8 +174,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     id: 'sw-5',
     index: '05',
     title: 'GUARDIAN_SENTINEL',
-    summary:
-      'AI security agent that checks suspicious URLs and files using LLM intent classification and VirusTotal.',
+    summary: 'Scans suspicious URLs and files with LLMs and VirusTotal.',
     stack: ['Python', 'Security', 'VirusTotal'],
     year: '2025',
     link: 'https://github.com/MAYANK-MAHAUR/SAFETY_AGENT',
@@ -195,8 +190,7 @@ export const HACKCLUB_PROJECTS: SoftwareProject[] = [
     id: 'hc-1',
     index: 'HC_01',
     title: 'PAWPAD',
-    summary:
-      'Cat-paw-shaped 4-key mechanical macropad with glowing RGB toe beans and an animated pixel cat on a 0.96" OLED, built for Tailon YSWS.',
+    summary: 'Cat-paw 4-key macropad with RGB and OLED pixel cat.',
     stack: ['KiCad', 'Onshape', 'RP2040', 'CircuitPython'],
     year: '2026',
     link: 'https://github.com/MAYANK-MAHAUR/PawPad',
@@ -208,8 +202,7 @@ export const HACKCLUB_PROJECTS: SoftwareProject[] = [
     id: 'hc-2',
     index: 'HC_02',
     title: 'HOW DOES ELECTRICITY WORK?',
-    summary:
-      'Interactive cartoon explorable showing how electricity actually works without boring circuit math, built for Hack Club Explorables.',
+    summary: 'Interactive cartoon guide to how electricity works.',
     stack: ['JavaScript', 'HTML', 'Canvas'],
     year: '2026',
     link: 'https://mayank-mahaur.github.io/how-does-electricity-works',
@@ -222,8 +215,7 @@ export const HACKCLUB_PROJECTS: SoftwareProject[] = [
     id: 'hc-3',
     index: 'HC_03',
     title: 'BLUETOOTH_SPLITTER',
-    summary:
-      'Pocket-sized dual Bluetooth audio splitter: ESP32 grabs A2DP audio, splits into two PCM5102A DACs and two KCX_BT emitters with a 0.96" OLED and battery.',
+    summary: 'ESP32 dual Bluetooth audio splitter with OLED and battery.',
     stack: ['KiCad', 'Onshape', 'ESP32', 'C++'],
     year: '2026',
     link: 'https://github.com/MAYANK-MAHAUR/bluetooth-splitter',
@@ -239,8 +231,7 @@ export const HARDWARE_BUILDS: HardwareBuild[] = [
     index: '01',
     title: 'BLUETOOTH_SPLITTER',
     pipeline: 'KICAD → ONSHAPE → C++ FIRMWARE',
-    summary:
-      'Pocket-sized dual Bluetooth audio splitter: ESP32 grabs A2DP audio, splits into two PCM5102A DACs and two KCX_BT emitters with a 0.96" OLED and battery.',
+    summary: 'ESP32 dual Bluetooth audio splitter with OLED and battery.',
     tools: ['KiCad', 'Onshape', 'ESP32', 'C++'],
     year: '2026',
     repo: 'https://github.com/MAYANK-MAHAUR/bluetooth-splitter',

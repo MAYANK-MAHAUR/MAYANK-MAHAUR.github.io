@@ -17,8 +17,8 @@
   --shadow-hard: #060703;
   --dither-mid: #5a5c3e;
   --signal-red: #ff5c57;
-  --signal-cyan: #38d9f0;
-  --signal-cyan-ink: #071316;
+  --signal-cyan: #e0b86b;
+  --signal-cyan-ink: #171207;
   --signal-hc-bg: #7a1c1c;
   --signal-hc-border: #d94646;
   --signal-hc-ink: #fff4f4;
@@ -39,8 +39,8 @@
   --shadow-hard: #000000;
   --dither-mid: #524f38;
   --signal-red: #ff6b5c;
-  --signal-cyan: #3fd8eb;
-  --signal-cyan-ink: #061316;
+  --signal-cyan: #d8b46a;
+  --signal-cyan-ink: #141008;
   --signal-hc-bg: #6f1919;
   --signal-hc-border: #e05246;
   --signal-hc-ink: #fff5f5;
@@ -61,8 +61,8 @@
   --shadow-hard: #000000;
   --dither-mid: #68441a;
   --signal-red: #ff6b4a;
-  --signal-cyan: #5ce1e6;
-  --signal-cyan-ink: #0a1414;
+  --signal-cyan: #f5cf7a;
+  --signal-cyan-ink: #1a1204;
   --signal-hc-bg: #6e2214;
   --signal-hc-border: #ff743d;
   --signal-hc-ink: #fff4ec;
@@ -83,7 +83,7 @@
   --shadow-hard: rgba(17, 17, 16, 0.16);
   --dither-mid: #c4bfb2;
   --signal-red: #8b0000;
-  --signal-cyan: #0e7490;
+  --signal-cyan: #7a5315;
   --signal-cyan-ink: #ffffff;
   --signal-hc-bg: #8b0000;
   --signal-hc-border: #5f0000;
@@ -333,6 +333,26 @@ body {
 [data-theme="white"] ::-webkit-scrollbar-thumb {
   background: var(--ink-muted);
   border: 1px solid var(--border-sharp);
+}
+
+/* Safe-area support for notched phones */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.safe-skip-pos {
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+/* Larger tap areas on coarse-pointer (touch) devices */
+@media (pointer: coarse) {
+  .retro-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 
 @media (hover: none) {

@@ -43,10 +43,22 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
   const mutedRef = useRef(muted);
   const shouldPlayRef = useRef(shouldPlay);
 
-  // Pick a random starting track on every visit
-  const [trackIdx, setTrackIdx] = useState(() =>
-    tracks.length > 0 ? Math.floor(Math.random() * tracks.length) : 0
-  );
+  // First-time visitors always start on "New Person, Same Old Mistakes"; returning visitors get a random track
+  const [trackIdx, setTrackIdx] = useState(() => {
+    if (tracks.length === 0) return 0;
+    try {
+      const seen = localStorage.getItem('portfolio_music_visited');
+      if (!seen) {
+        localStorage.setItem('portfolio_music_visited', '1');
+        const idx = tracks.findIndex((t) => t.id === 'new-person-same-old-mistakes');
+        return idx >= 0 ? idx : 0;
+      }
+    } catch {
+      // Fallback to first track if storage is unavailable
+      return 0;
+    }
+    return Math.floor(Math.random() * tracks.length);
+  });
   const [status, setStatus] = useState<PlayerStatus>('idle');
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -302,7 +314,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
               onClick={handleNext}
               aria-label="Next track"
               title="Next track"
-              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[var(--ink-dim)] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[var(--ink-dim)] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-8 sm:w-8"
             >
               <SkipForward className="h-3.5 w-3.5" />
             </button>
@@ -313,11 +325,13 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
           <span className="w-8 shrink-0 text-[10px] tabular-nums text-[var(--ink-muted)]">
             {fmtTime(elapsed)}
           </span>
-          <div className="relative h-1.5 flex-1 overflow-hidden bg-[var(--ink-dim)]">
-            <div
-              className="h-full bg-[var(--accent)] transition-[width] duration-200"
-              style={{ width: `${progress}%` }}
-            />
+          <div className="relative flex h-6 flex-1 items-center sm:h-5">
+            <div className="h-1.5 w-full overflow-hidden bg-[var(--ink-dim)]">
+              <div
+                className="h-full bg-[var(--accent)] transition-[width] duration-200"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
             <input
               type="range"
               min={0}
@@ -326,7 +340,7 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
               value={elapsed}
               onChange={handleSeek}
               aria-label="Seek track"
-              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              className="absolute inset-x-0 -inset-y-2 w-full cursor-pointer touch-pan-x opacity-0"
             />
           </div>
           <span className="w-8 shrink-0 text-right text-[10px] tabular-nums text-[var(--ink-muted)]">
