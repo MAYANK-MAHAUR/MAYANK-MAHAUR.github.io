@@ -14,7 +14,7 @@ export interface LocalTrack {
 
 const DEFAULT_MAX_SECONDS = 120;
 const FADE_OUT_SECONDS = 3;
-const BASE_VOLUME = 0.15;
+const BASE_VOLUME = 0.3;
 
 function fmtTime(sec: number): string {
   if (!Number.isFinite(sec) || sec <= 0) return '0:00';
