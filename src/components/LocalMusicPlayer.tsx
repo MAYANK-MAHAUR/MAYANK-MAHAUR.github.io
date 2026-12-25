@@ -44,21 +44,10 @@ export const LocalMusicPlayer: React.FC<LocalMusicPlayerProps> = ({
   const mutedRef = useRef(muted);
   const shouldPlayRef = useRef(shouldPlay);
 
-  // First-time visitors always start on "New Person, Same Old Mistakes"; returning visitors get a random track
+  // Always start on "New Person, Same Old Mistakes"
   const [trackIdx, setTrackIdx] = useState(() => {
-    if (tracks.length === 0) return 0;
-    try {
-      const seen = localStorage.getItem('portfolio_music_visited');
-      if (!seen) {
-        localStorage.setItem('portfolio_music_visited', '1');
-        const idx = tracks.findIndex((t) => t.id === 'new-person-same-old-mistakes');
-        return idx >= 0 ? idx : 0;
-      }
-    } catch {
-      // Fallback to first track if storage is unavailable
-      return 0;
-    }
-    return Math.floor(Math.random() * tracks.length);
+    const idx = tracks.findIndex((t) => t.id === 'new-person-same-old-mistakes');
+    return idx >= 0 ? idx : 0;
   });
   const [status, setStatus] = useState<PlayerStatus>('idle');
   const [playing, setPlaying] = useState(false);
