@@ -1141,68 +1141,34 @@ export function App() {
           </div>
         </section>
 
-        {/* 04 // HACKATHONS & WINS — Distinct high-contrast Trophy Showcase */}
+        {/* 04 // HACKATHONS & WINS — Compact blended trophy tiles */}
         <section id="wins" className="mx-auto max-w-4xl scroll-mt-24 px-4 py-12 sm:scroll-mt-20 sm:px-6 sm:py-16">
-          <div
-            className={`relative border-2 p-6 sm:p-10 ${
-              theme === 'white'
-                ? 'border-[#11100e] bg-[#11100e] text-[#f6f2e9] shadow-[6px_6px_0_#d97706]'
-                : 'border-[#14120f] bg-[#f6f2e9] text-[#14120f] shadow-[6px_6px_0_rgba(0,0,0,0.65)]'
-            }`}
-          >
-            <div
-              className={`mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 pb-5 ${
-                theme === 'white' ? 'border-[#2f2b25]' : 'border-[#14120f]'
-              }`}
-            >
+          <div className="editorial-surface p-6 sm:p-10">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--ink-dim)] pb-5">
               <div>
-                <p
-                  className={`mb-1.5 text-[11px] font-bold tracking-[0.26em] ${
-                    theme === 'white' ? 'text-[#fbbf24]' : 'text-[#b45309]'
-                  }`}
-                >
+                <p className="mb-2 text-[11px] tabular-nums tracking-[0.26em] text-[var(--accent)]">
                   04 // RECOGNITION
                 </p>
-                <h2 className="font-body text-3xl font-bold tracking-tight sm:text-4xl">
-                  Hackathons &amp; Wins
-                </h2>
+                <h2 className="font-pixel text-2xl sm:text-3xl">HACKATHONS &amp; WINS</h2>
               </div>
-              <span
-                className={`inline-flex items-center gap-1.5 border-2 px-3 py-1 text-xs font-bold tracking-wider ${
-                  theme === 'white'
-                    ? 'border-[#fbbf24] bg-[#fbbf24]/15 text-[#fbbf24]'
-                    : 'border-[#14120f] bg-[#fef3c7] text-[#92400e]'
-                }`}
-              >
-                <Trophy className="h-3.5 w-3.5" />
-                {HACKATHON_WINS.length} AWARDS
+              <span className="font-mono-tech text-[11px] tabular-nums tracking-[0.22em] text-[var(--ink-muted)]">
+                [ 0{HACKATHON_WINS.length} SHIPPED ]
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {HACKATHON_WINS.map((win, idx) => {
-                const palette =
+                const isFirst = idx === 0;
+                const isSecond = idx === 1;
+                const shortEvent =
                   idx === 0
-                    ? {
-                        band: 'bg-[#f59e0b] text-[#14120f]',
-                        accent: theme === 'white' ? 'text-[#fbbf24]' : 'text-[#92400e]',
-                        hoverBorder: 'hover:border-[#f59e0b]',
-                        Icon: Trophy,
-                      }
+                    ? 'Sentient OfficeQA'
                     : idx === 1
-                    ? {
-                        band: 'bg-[#10b981] text-[#052e22]',
-                        accent: theme === 'white' ? 'text-[#34d399]' : 'text-[#065f46]',
-                        hoverBorder: 'hover:border-[#10b981]',
-                        Icon: Award,
-                      }
-                    : {
-                        band: 'bg-[#2563eb] text-[#ffffff]',
-                        accent: theme === 'white' ? 'text-[#60a5fa]' : 'text-[#1d4ed8]',
-                        hoverBorder: 'hover:border-[#2563eb]',
-                        Icon: Zap,
-                      };
-                const WinIcon = palette.Icon;
+                    ? 'Morph Build Sprint'
+                    : '#ClawdKitchen';
+                const shortStat =
+                  idx === 0 ? '697 docs' : idx === 1 ? 'Payroll & B2B' : 'Base escrow';
+                const WinIcon = isFirst ? Trophy : isSecond ? Award : Zap;
 
                 return (
                   <a
@@ -1215,57 +1181,47 @@ export function App() {
                       if (!win.link) e.preventDefault();
                       sfx.playClick();
                     }}
-                    className={`group flex flex-col border-2 transition-transform duration-150 hover:-translate-y-1 ${
-                      theme === 'white'
-                        ? 'border-[#332f29] bg-[#1a1815] text-[#f6f2e9] shadow-[4px_4px_0_#000000]'
-                        : 'border-[#14120f] bg-[#ffffff] text-[#14120f] shadow-[4px_4px_0_#14120f]'
-                    } ${palette.hoverBorder}`}
+                    className={`group relative flex min-h-[172px] flex-col justify-between border p-5 transition-all duration-150 hover:-translate-y-1 ${
+                      isFirst
+                        ? 'border-[var(--accent)] bg-[var(--accent)]/8 shadow-[4px_4px_0_var(--shadow-hard)]'
+                        : isSecond
+                        ? 'border-[var(--signal-cyan)]/65 bg-[var(--signal-cyan)]/6 shadow-[4px_4px_0_var(--shadow-hard)] hover:border-[var(--signal-cyan)]'
+                        : 'border-[var(--border-sharp)] bg-[var(--bg-panel-elevated)]/60 shadow-[4px_4px_0_var(--shadow-hard)] hover:border-[var(--accent)]'
+                    }`}
                   >
-                    {/* Distinct color-coded trophy header band */}
-                    <div
-                      className={`flex items-center justify-between gap-2 border-b-2 px-4 py-2.5 ${
-                        theme === 'white' ? 'border-[#332f29]' : 'border-[#14120f]'
-                      } ${palette.band}`}
-                    >
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em]">
-                        <WinIcon className="h-3.5 w-3.5 shrink-0" />
+                    {/* Top strip: icon + short rank + arrow */}
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 font-pixel text-[10px] ${
+                          isFirst
+                            ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                            : isSecond
+                            ? 'border border-[var(--signal-cyan)] text-[var(--signal-cyan)]'
+                            : 'border border-[var(--border-sharp)] text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        <WinIcon className="h-3 w-3 shrink-0" />
                         {win.rank}
                       </span>
-                      <span className="text-[11px] font-bold tabular-nums opacity-85">
-                        0{idx + 1}
-                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                     </div>
 
-                    {/* Clean scannable trophy body */}
-                    <div className="flex flex-1 flex-col p-4">
-                      <h3 className="font-body text-xl font-bold tracking-tight">
+                    {/* Centerpiece: project name + event */}
+                    <div className="my-5">
+                      <h3 className="font-pixel text-base tracking-wide text-[var(--ink-primary)] group-hover:text-[var(--accent)]">
                         {win.project}
                       </h3>
-                      <p className={`mt-1 text-[11px] font-bold tracking-wide ${palette.accent}`}>
-                        {win.event}
+                      <p className="font-body mt-1 text-sm text-[var(--ink-muted)]">
+                        {shortEvent}
                       </p>
-                      <p
-                        className={`mt-3 text-sm leading-relaxed ${
-                          theme === 'white' ? 'text-[#d6cfc2]' : 'text-[#3d3830]'
-                        }`}
-                      >
-                        {win.summary}
-                      </p>
+                    </div>
 
-                      {/* Pinned bottom org + date + arrow */}
-                      <div
-                        className={`mt-auto flex items-center justify-between gap-2 border-t pt-3 text-[11px] font-semibold tracking-wider ${
-                          theme === 'white'
-                            ? 'border-[#332f29] text-[#b8b0a1]'
-                            : 'border-[#e4ddd0] text-[#575046]'
-                        }`}
-                      >
-                        <div className="flex flex-col">
-                          <span className="font-bold">{win.org}</span>
-                          <span className="tabular-nums opacity-80">{win.date}</span>
-                        </div>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </div>
+                    {/* Bottom micro meta */}
+                    <div className="flex items-center justify-between gap-2 border-t border-[var(--ink-dim)] pt-3 text-[10px] tabular-nums tracking-[0.14em] text-[var(--ink-muted)]">
+                      <span className={isFirst ? 'text-[var(--accent)]' : isSecond ? 'text-[var(--signal-cyan)]' : 'text-[var(--ink-primary)]'}>
+                        {shortStat}
+                      </span>
+                      <span>{win.date}</span>
                     </div>
                   </a>
                 );
