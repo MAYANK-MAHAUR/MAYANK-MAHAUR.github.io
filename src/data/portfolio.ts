@@ -153,7 +153,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     index: '03',
     title: 'PAYMEMO',
     summary:
-      'Private memory layer for every wallet transaction on Morph. Captures encrypted notes, categories, and tax-ready CSV exports via dApp and browser extension.',
+      'Adds encrypted notes, categories, and tax-ready CSV exports to Morph wallet transactions via a dApp and browser extension.',
     stack: ['Morph', 'dApp', 'Extension'],
     year: '2026',
     link: 'https://github.com/MAYANK-MAHAUR/Paymemo',
@@ -179,7 +179,7 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     index: '05',
     title: 'GUARDIAN_SENTINEL',
     summary:
-      'Multi-stage AI cybersecurity agent combining LLM intent classification with VirusTotal threat intelligence to inspect suspicious URLs and files.',
+      'AI security agent that checks suspicious URLs and files using LLM intent classification and VirusTotal.',
     stack: ['Python', 'Security', 'VirusTotal'],
     year: '2025',
     link: 'https://github.com/MAYANK-MAHAUR/SAFETY_AGENT',
@@ -253,7 +253,7 @@ export const HARDWARE_BUILDS: HardwareBuild[] = [
     title: 'PAWPAD',
     pipeline: 'KICAD → ONSHAPE → CIRCUITPYTHON',
     summary:
-      'Custom 2-layer cat-paw PCB powered by XIAO RP2040, 3D-printed enclosure & keycaps in Onshape, glowing RGB toe beans, and animated OLED cat firmware.',
+      'Custom 2-layer cat-paw PCB using a XIAO RP2040, 3D-printed Onshape enclosure and keycaps, RGB toe beans, and animated OLED cat firmware.',
     tools: ['KiCad', 'Onshape', 'RP2040', 'CircuitPython'],
     year: '2026',
     repo: 'https://github.com/MAYANK-MAHAUR/PawPad',
@@ -282,7 +282,7 @@ export const HACKATHON_WINS: HackathonWin[] = [
     date: 'MAY 2026',
     org: 'MORPH',
     summary:
-      'Won the Payroll and B2B track with an encrypted private memory layer for wallet transactions (dApp + browser extension, tax-ready CSV export).',
+      'Won the Payroll and B2B track with encrypted notes and tax-ready CSV exports for Morph wallet transactions (dApp and browser extension).',
     link: 'https://github.com/MAYANK-MAHAUR/Paymemo',
   },
   {
@@ -292,7 +292,7 @@ export const HACKATHON_WINS: HackathonWin[] = [
     project: 'BASETRUST',
     date: 'FEB 2026',
     org: 'BASE',
-    summary: 'Shipped non-custodial onchain escrow for autonomous agents with live deployment on Base.',
+    summary: 'Shipped non-custodial onchain escrow for autonomous agents, live on Base.',
     link: 'https://base-trust.vercel.app',
   },
 ];
@@ -301,7 +301,7 @@ export const ABOUT = {
   lead: 'HEY!! I am Mayank Mahaur',
   bio: 'Multitasker shipping KiCad PCBs, Onshape CAD enclosures, real-time web tools, and AI agents. Hunting bug bounties and building with Hack Club.',
   extra:
-    'I enjoy turning confusing ideas into clean, working builds across code and hardware.',
+    'I like figuring out messy ideas and turning them into something that actually works.',
   facts: [
     { label: 'AGE', value: '16 y/o' },
     { label: 'TECH SINCE', value: '2020' },
