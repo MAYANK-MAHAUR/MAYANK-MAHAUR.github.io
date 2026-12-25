@@ -100,7 +100,7 @@ export function App() {
   const [skipSignal, setSkipSignal] = useState(0);
   const [theme, setTheme] = useState<ThemeName>('olive');
   const [muted, setMuted] = useState(false);
-  const [projectView, setProjectView] = useState<'list' | 'grid'>('list');
+  const [projectView, setProjectView] = useState<'list' | 'grid'>('grid');
   const [expandedHcId, setExpandedHcId] = useState<string | null>(null);
   const [heroPopover, setHeroPopover] = useState<PopoverState>(null);
   const [contactPopover, setContactPopover] = useState<PopoverState>(null);
@@ -1084,7 +1084,7 @@ export function App() {
               <h2 className="font-pixel text-2xl sm:text-3xl">KICAD, ONSHAPE &amp; FIRMWARE</h2>
             </div>
 
-            <div className="divide-y divide-[var(--ink-dim)]">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {HARDWARE_BUILDS.map((hw) => (
                 <a
                   key={hw.id}
@@ -1093,47 +1093,40 @@ export function App() {
                   rel="noreferrer"
                   onMouseEnter={() => sfx.playHover()}
                   onClick={() => sfx.playClick()}
-                  className="group flex flex-col gap-5 py-7 transition-transform duration-150 hover:translate-x-1 sm:flex-row sm:items-center sm:justify-between"
+                  className="group flex flex-col overflow-hidden border border-[var(--border-sharp)] bg-[var(--bg-void)] shadow-[4px_4px_0_var(--shadow-hard)] transition-all duration-150 hover:-translate-y-1 hover:border-[var(--accent)]"
                 >
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-                    {hw.image && (
-                      <div className="aspect-[16/10] w-full shrink-0 overflow-hidden border border-[var(--border-sharp)] bg-[var(--bg-void)] sm:w-44">
-                        <img
-                          src={hw.image}
-                          alt={hw.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                    )}
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2.5">
+                  {hw.image && (
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--ink-dim)] bg-[var(--bg-panel)]">
+                      <img
+                        src={hw.image}
+                        alt={hw.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-pixel text-xs tabular-nums text-[var(--accent)]">
                           {hw.index}
                         </span>
-                        <h3 className="font-pixel text-lg text-[var(--ink-primary)] group-hover:text-[var(--accent)]">
+                        <h3 className="font-pixel text-base text-[var(--ink-primary)] group-hover:text-[var(--accent)]">
                           {hw.title}
                         </h3>
-                        {hw.badge && (
-                          <span className="border border-[var(--accent)] bg-[var(--accent)]/15 px-1.5 py-0.5 font-pixel text-[9px] tracking-wider text-[var(--accent)]">
-                            {hw.badge}
-                          </span>
-                        )}
                       </div>
-                      <p className="mt-1 text-[10px] tracking-[0.22em] text-[var(--signal-cyan)]">
-                        {hw.pipeline}
-                      </p>
-                      <p className="font-body mt-2 max-w-lg text-sm leading-relaxed text-[var(--ink-primary)]/90 sm:text-[15px]">
-                        {hw.summary}
-                      </p>
-                      <p className="mt-2.5 text-[11px] tracking-wider text-[var(--ink-muted)]">
-                        {hw.tools.join(' · ')}
-                      </p>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                     </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3 text-xs tabular-nums text-[var(--ink-muted)]">
-                    <span>{hw.year}</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                    <p className="mt-1.5 text-[10px] tracking-[0.2em] text-[var(--signal-cyan)]">
+                      {hw.pipeline}
+                    </p>
+                    <p className="font-body mt-2.5 text-sm leading-relaxed text-[var(--ink-primary)]/90">
+                      {hw.summary}
+                    </p>
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ink-dim)] pt-3 text-[11px] text-[var(--ink-muted)]">
+                      <span className="tracking-wider">{hw.tools.join(' · ')}</span>
+                      <span className="tabular-nums">{hw.year}</span>
+                    </div>
                   </div>
                 </a>
               ))}
