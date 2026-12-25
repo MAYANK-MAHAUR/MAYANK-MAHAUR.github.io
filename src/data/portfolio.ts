@@ -290,7 +290,7 @@ export const HACKATHON_WINS: HackathonWin[] = [
 
 export const ABOUT = {
   lead: 'HEY!! I am Mayank Mahaur',
-  bio: 'Multitasker shipping KiCad PCBs, Onshape CAD enclosures, real-time web tools, and AI agents. Hunting bug bounties and building with Hack Club.',
+  bio: 'I am a teenager and multitasker shipping KiCad PCBs, Onshape CAD enclosures, real-time web tools, and AI agents. Hunting bug bounties and building with Hack Club.',
   extra:
     'I like figuring out messy ideas and turning them into something that actually works.',
   facts: [
