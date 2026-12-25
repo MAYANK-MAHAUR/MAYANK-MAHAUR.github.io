@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   SWAPPABLE DITHER THEMES (including crisp WHITE mode)
+   ═══════════════════════════════════════════════════════════ */
+:root,
+[data-theme="olive"] {
+  --bg-void: #10110b;
+  --bg-panel: #14160e;
+  --bg-panel-elevated: #1d1f14;
+  --ink-primary: #eae6cd;
+  --ink-muted: #aca988;
+  --ink-dim: #464832;
+  --border-sharp: #949374;
+  --accent: #bfd350;
+  --accent-ink: #0f100a;
+  --shadow-hard: #060703;
+  --dither-mid: #5a5c3e;
+  --signal-red: #ff5c57;
+  --signal-cyan: #38d9f0;
+  --signal-cyan-ink: #071316;
+  --signal-hc-bg: #7a1c1c;
+  --signal-hc-border: #d94646;
+  --signal-hc-ink: #fff4f4;
+  --scanline-opacity: 0.26;
+  --vig-opacity: 0.45;
+}
+
+[data-theme="buckshot"] {
+  --bg-void: #070706;
+  --bg-panel: #0e0e0c;
+  --bg-panel-elevated: #181713;
+  --ink-primary: #e5e0ca;
+  --ink-muted: #a8a189;
+  --ink-dim: #444132;
+  --border-sharp: #8c8770;
+  --accent: #ea5544;
+  --accent-ink: #070706;
+  --shadow-hard: #000000;
+  --dither-mid: #524f38;
+  --signal-red: #ff6b5c;
+  --signal-cyan: #3fd8eb;
+  --signal-cyan-ink: #061316;
+  --signal-hc-bg: #6f1919;
+  --signal-hc-border: #e05246;
+  --signal-hc-ink: #fff5f5;
+  --scanline-opacity: 0.3;
+  --vig-opacity: 0.55;
+}
+
+[data-theme="amber"] {
+  --bg-void: #080604;
+  --bg-panel: #110d08;
+  --bg-panel-elevated: #1c140b;
+  --ink-primary: #f8c878;
+  --ink-muted: #cc964e;
+  --ink-dim: #523818;
+  --border-sharp: #a8793a;
+  --accent: #ff743d;
+  --accent-ink: #080604;
+  --shadow-hard: #000000;
+  --dither-mid: #68441a;
+  --signal-red: #ff6b4a;
+  --signal-cyan: #5ce1e6;
+  --signal-cyan-ink: #0a1414;
+  --signal-hc-bg: #6e2214;
+  --signal-hc-border: #ff743d;
+  --signal-hc-ink: #fff4ec;
+  --scanline-opacity: 0.28;
+  --vig-opacity: 0.5;
+}
+
+[data-theme="white"] {
+  --bg-void: #f7f6f1;
+  --bg-panel: #ffffff;
+  --bg-panel-elevated: #efece3;
+  --ink-primary: #10100e;
+  --ink-muted: #42403a;
+  --ink-dim: #b6b1a3;
+  --border-sharp: #1a1917;
+  --accent: #b02619;
+  --accent-ink: #ffffff;
+  --shadow-hard: rgba(17, 17, 16, 0.16);
+  --dither-mid: #c4bfb2;
+  --signal-red: #8b0000;
+  --signal-cyan: #0e7490;
+  --signal-cyan-ink: #ffffff;
+  --signal-hc-bg: #8b0000;
+  --signal-hc-border: #5f0000;
+  --signal-hc-ink: #ffffff;
+  --scanline-opacity: 0.0;
+  --vig-opacity: 0.0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.font-pixel {
+  font-family: "Silkscreen", "IBM Plex Mono", monospace;
+  letter-spacing: 0.05em;
+}
+
+.font-body {
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+/* Crisp readable section surface so Bayer background dots never bleed through body copy */
+.editorial-surface {
+  background-color: color-mix(in srgb, var(--bg-panel) 94%, transparent);
+  border: 1px solid var(--ink-dim);
+  box-shadow: 4px 4px 0px var(--shadow-hard);
+  backdrop-filter: blur(4px);
+}
+
+[data-theme="white"] .editorial-surface {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: var(--border-sharp);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Minimal editorial panel (higher opacity in white mode for razor-sharp readability) */
+.dither-card {
+  background-color: color-mix(in srgb, var(--bg-panel) 94%, transparent);
+  border: 1px solid var(--border-sharp);
+  box-shadow: 4px 4px 0px var(--shadow-hard);
+  position: relative;
+  transition: transform 180ms steps(4), border-color 160ms ease, box-shadow 180ms steps(4);
+}
+
+/* Soften glare on bright white GitHub OpenGraph preview banners in dark themes */
+:root:not([data-theme="white"]) .og-banner-dim {
+  filter: brightness(0.9) contrast(1.04);
+}
+
+[data-theme="white"] .dither-card {
+  background-color: rgba(255, 255, 255, 0.97);
+}
+
+.dither-card-interactive:hover,
+.dither-card-interactive:focus-visible {
+  border-color: var(--accent);
+  background-color: var(--bg-panel-elevated);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--shadow-hard);
+}
+
+/* Scattered pixel corners that SNAP together into a crisp frame on hover/focus */
+.pixel-build-frame {
+  position: relative;
+}
+
+.pixel-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.pixel-corner-tl { top: -4px; left: -4px; transform: translate(-14px, -12px); opacity: 0.65; }
+.pixel-corner-tr { top: -4px; right: -4px; transform: translate(16px, -10px); opacity: 0.65; }
+.pixel-corner-bl { bottom: -4px; left: -4px; transform: translate(-12px, 14px); opacity: 0.65; }
+.pixel-corner-br { bottom: -4px; right: -4px; transform: translate(14px, 12px); opacity: 0.65; }
+
+.pixel-build-frame:hover .pixel-corner,
+.pixel-build-frame:focus-within .pixel-corner {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+/* Scattered dot bits around hero that pull inward and assemble on hover/focus */
+.pixel-bit {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--ink-primary);
+  pointer-events: none;
+  transition: transform 360ms cubic-bezier(0.18, 0.9, 0.32, 1), opacity 260ms ease;
+}
+
+.pixel-build-frame:hover .pixel-bit,
+.pixel-build-frame:focus-within .pixel-bit {
+  transform: translate(0, 0) scale(0.7) !important;
+  opacity: 0.15 !important;
+}
+
+/* Scattered headline characters driven by CSS vars so hover/focus snaps reliably in Tailwind v4 */
+.pixel-scatter-char {
+  transform: translate(var(--scatter-x, 0px), var(--scatter-y, 0px)) rotate(var(--scatter-r, 0deg));
+}
+
+.group\/scatter:hover .pixel-scatter-char,
+.group\/scatter:focus-within .pixel-scatter-char,
+.pixel-build-frame:hover .pixel-scatter-char,
+.pixel-build-frame:focus-within .pixel-scatter-char {
+  transform: translate(0px, 0px) rotate(0deg) !important;
+}
+
+/* Subtle Bayer divider */
+.bayer-strip {
+  height: 6px;
+  background-image:
+    linear-gradient(45deg, var(--dither-mid) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--dither-mid) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--dither-mid) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--dither-mid) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  opacity: 0.38;
+}
+
+[data-theme="white"] .bayer-strip {
+  opacity: 0.62;
+}
+
+/* CRT scanlines (auto-subtle in white mode) */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  opacity: var(--scanline-opacity);
+  pointer-events: none;
+}
+
+/* Clean minimal button */
+.retro-btn {
+  border: 1px solid var(--border-sharp);
+  background: var(--bg-panel);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  font-family: "Silkscreen", "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  transition: transform 90ms steps(2), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  cursor: pointer;
+}
+
+.retro-btn:hover {
+  background: var(--ink-primary);
+  color: var(--bg-void);
+  border-color: var(--ink-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.retro-btn-accent {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.retro-btn-accent:hover {
+  background: var(--ink-primary);
+  color: var(--bg-void);
+  border-color: var(--ink-primary);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes scroll-drift {
+  0%, 100% { transform: translateY(0px); opacity: 0.65; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+.animate-scroll-hint {
+  animation: scroll-drift 2.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-dim);
+  border: 1px solid var(--border-sharp);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+[data-theme="white"] ::-webkit-scrollbar-thumb {
+  background: var(--ink-muted);
+  border: 1px solid var(--border-sharp);
+}
+
+@media (hover: none) {
+  .pixel-corner {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+
+  .pixel-scatter-char {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-blink,
+  .animate-scroll-hint,
+  .animate-bounce,
+  .pixel-corner,
+  .pixel-bit,
+  .pixel-scatter-char {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pixel-scatter-char {
+    transform: translate(0px, 0px) rotate(0deg) !important;
+  }
+}
