@@ -81,7 +81,7 @@ export const TWITTER_EMBED_POSTS = [
 
 export const PROFILE = {
   name: 'MAYANK MAHAUR',
-  roles: ['CODER', 'HARDWARE', 'HACK CLUBBER'],
+  roles: ['SOFTWARE', 'HARDWARE', 'HACK CLUBBER'],
   tagline: 'Building software, custom PCBs, CAD enclosures, firmware, and AI tools.',
   location: 'EARTH // ONLINE',
   email: 'mayankmahaurhere@gmail.com',
@@ -295,7 +295,7 @@ export const ABOUT = {
     'I like figuring out messy ideas and turning them into something that actually works.',
   facts: [
     { label: 'AGE', value: '16 y/o' },
-    { label: 'TECH SINCE', value: '2020' },
+    { label: 'STARTED', value: '2021' },
     {
       label: 'CURRENTLY',
       value: 'Stuck in matrix, hackclubbing, learning hardware & AI cybersecurity',
