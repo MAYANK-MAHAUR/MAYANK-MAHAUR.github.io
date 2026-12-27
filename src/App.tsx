@@ -1238,8 +1238,7 @@ export function App() {
             </p>
             <h2 className="font-pixel text-2xl sm:text-3xl">FIND ME EVERYWHERE</h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
-              Building something wild, teaming up for a hackathon, or just want to talk code
-              &amp; hardware? Reach out anywhere below.
+              Reach out anywhere below.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-3">
