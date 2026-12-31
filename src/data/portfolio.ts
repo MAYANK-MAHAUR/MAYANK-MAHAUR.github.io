@@ -82,7 +82,7 @@ export const TWITTER_EMBED_POSTS = [
 export const PROFILE = {
   name: 'MAYANK MAHAUR',
   roles: ['SOFTWARE', 'HARDWARE', 'HACK CLUBBER'],
-  tagline: 'Building software, custom PCBs, CAD enclosures, firmware, and AI tools.',
+  tagline: 'Exploring/building software, custom PCBs, CAD enclosures, firmware, and AI tools.',
   location: 'EARTH // ONLINE',
   email: 'mayankmahaurhere@gmail.com',
   socials: [
