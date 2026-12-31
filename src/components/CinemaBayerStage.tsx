@@ -243,24 +243,44 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
     fxCanvas.width = width;
     fxCanvas.height = height;
 
-    // Hidden HTML5 video fed live into Three.js VideoTexture (smooth natural speed ramp)
+    // Hidden HTML5 video attached to DOM (prevents iOS Safari throttling detached VideoTexture)
     const video = document.createElement('video');
     video.src = '/art/intro.mp4';
     video.muted = true;
+    video.defaultMuted = true;
     video.playsInline = true;
     video.playbackRate = 1.12;
     video.defaultPlaybackRate = 1.12;
+    video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
     video.setAttribute('webkit-playsinline', '');
     video.preload = 'auto';
-    video.crossOrigin = 'anonymous';
+    video.style.position = 'fixed';
+    video.style.top = '-9999px';
+    video.style.left = '-9999px';
+    video.style.width = '1px';
+    video.style.height = '1px';
+    video.style.opacity = '0';
+    video.style.pointerEvents = 'none';
+    document.body.appendChild(video);
     videoRef.current = video;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     reducedMotionRef.current = prefersReducedMotion;
     const skipInitialIntro = false;
 
-    const revealNow = () => {
+    const revealNow = (stopVideo = false) => {
+      if (stopVideo) {
+        stateRef.current.ended = true;
+        try {
+          if (Number.isFinite(video.duration) && video.duration > 0.2) {
+            video.currentTime = Math.max(0, video.duration - 0.15);
+          }
+          video.pause();
+        } catch {
+          // ignore
+        }
+      }
       if (!stateRef.current.revealed) {
         stateRef.current.revealed = true;
         setIsRevealed(true);
@@ -301,11 +321,12 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
     };
 
     const onError = () => {
-      revealNow();
+      revealNow(true);
     };
 
-    // Hard failsafe so slow/stalled intro.mp4 never traps visitors behind pitch black
-    const failsafeTimer = skipInitialIntro ? null : window.setTimeout(revealNow, 18000);
+    // Hard failsafe so a truly stalled intro.mp4 never traps visitors behind pitch black,
+    // while stopping playback so it never suddenly starts playing behind the homepage.
+    const failsafeTimer = skipInitialIntro ? null : window.setTimeout(() => revealNow(true), 20000);
 
     if (skipInitialIntro) {
       stateRef.current.skipped = true;
@@ -314,7 +335,21 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
       onRevealRef.current();
     }
 
+    const onCanPlay = () => {
+      if (
+        videoStarted &&
+        video.paused &&
+        !stateRef.current.revealed &&
+        !stateRef.current.ended &&
+        !stateRef.current.skipped
+      ) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    };
+
     video.addEventListener('loadedmetadata', onLoadedMeta);
+    video.addEventListener('canplay', onCanPlay);
     video.addEventListener('timeupdate', onTimeUpdate);
     video.addEventListener('ended', onEnded);
     video.addEventListener('error', onError);
@@ -368,7 +403,14 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
 
     const handleFirstGesture = () => {
       sfx.unlock();
-      if (videoStarted && video.paused && !stateRef.current.ended && !stateRef.current.skipped) {
+      // Only resume the intro video while the intro is STILL active (never behind the revealed homepage!)
+      if (
+        !stateRef.current.revealed &&
+        !stateRef.current.ended &&
+        !stateRef.current.skipped &&
+        videoStarted &&
+        video.paused
+      ) {
         video.play().catch(() => {});
       }
     };
@@ -450,10 +492,12 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
         if (!videoStarted) {
           videoStarted = true;
           sfx.playBoot();
+          video.muted = true;
           video.currentTime = 0;
           video.playbackRate = 1.12;
           video.play().catch(() => {
-            revealNow();
+            // Do NOT reveal homepage on autoplay rejection or transient buffer abort.
+            // Keep waiting for ready/gesture retry (handleFirstGesture) or user clicking SKIP.
           });
         }
         // Subtle natural speed ramp so it feels snappy without looking fast-forwarded:
@@ -542,11 +586,13 @@ export const CinemaBayerStage: React.FC<CinemaBayerStageProps> = ({
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointerdown', handleFirstGesture);
       video.removeEventListener('loadedmetadata', onLoadedMeta);
+      video.removeEventListener('canplay', onCanPlay);
       video.removeEventListener('timeupdate', onTimeUpdate);
       video.removeEventListener('ended', onEnded);
       video.removeEventListener('error', onError);
       video.pause();
       video.src = '';
+      video.remove();
       videoTexture.dispose();
       material.dispose();
       renderer.dispose();
